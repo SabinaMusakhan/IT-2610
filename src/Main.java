@@ -1,13 +1,45 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+public class Main {
+    public static void main(String[] args) {
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+        PhoneShop shop = new PhoneShop(3);
+
+        Smartphone phone1 = new Smartphone(
+                "Apple", "iPhone 15", 350000, 128
+        );
+
+        Smartphone phone2 = new Smartphone(
+                "Samsung", "Galaxy S24", 300000, 256
+        );
+
+        Smartphone phone3 = new Smartphone(
+                "Xiaomi", "Redmi Note 13", 120000
+        );
+
+        shop.add(phone1);
+        shop.add(phone2);
+        shop.add(phone3);
+
+        System.out.println("All smartphones:");
+        shop.printAll();
+
+        System.out.println("Average price:");
+        System.out.println(shop.averagePrice());
+
+        System.out.println("Available phones:");
+        System.out.println(shop.countAvailable());
+
+        phone1.applyDiscount(10);
+
+        System.out.println("After discount:");
+        System.out.println(phone1);
+
+        try {
+            Smartphone phone4 = new Smartphone(
+                    "Apple", "iPhone 16", -10000, 256
+            );
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rejected: "
+                    + e.getMessage());
+        }
     }
 }
